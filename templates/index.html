@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MGBX 管理后台</title>
+<style>
+:root{--nav:#0f172a;--nav2:#111c34;--blue:#1677ff;--line:#e5e7eb;--ink:#1f2937;--gray:#6b7280;--green:#16a34a;--red:#dc2626;--yel:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f5f9;color:var(--ink);display:flex;min-height:100vh}
+a{color:inherit;text-decoration:none}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:8px;border:0;font-size:13px;font-weight:600;cursor:pointer}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#0958d9}.btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}.btn-sm{padding:5px 10px;font-size:12px}.btn-danger{background:#fee2e2;color:#991b1b}.btn-success{background:#dcfce7;color:#166534}
+input,select{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+/* nav */nav{width:232px;background:var(--nav);color:#cbd5e1;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}nav .brand{display:flex;align-items:center;gap:9px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:17px}.brand .m{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#cddc39,#7cb342);color:#0b1224;display:grid;place-items:center;font-weight:900}.menu{padding:8px}.grp{margin-bottom:2px}.grp>div.head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:#cbd5e1;user-select:none}.grp>div.head:hover{background:var(--nav2);color:#fff}.grp .sub{display:none;padding-left:12px;margin-top:2px}.grp.open .sub{display:block}.sub a{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:7px;font-size:12.5px;color:#94a3b8}.sub a:hover,.sub a.active{background:var(--nav2);color:#fff}.arrow{transition:.2s}.grp.open .arrow{transform:rotate(180deg)}.count{margin-left:auto;background:var(--blue);color:#fff;font-size:10px;padding:1px 6px;border-radius:99px}
+/* main */main{flex:1;display:flex;flex-direction:column;min-width:0}header{background:#fff;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}.crumb{font-size:14px;color:var(--gray)}.topr{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--gray)}.content{padding:20px 22px;flex:1} h1.pt{font-size:20px;font-weight:800;margin-bottom:4px}h1.pt+.sub{color:var(--gray);font-size:13px;margin-bottom:18px}
+/* stats */.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--line)}.stat .v{font-size:22px;font-weight:900}.stat .l{font-size:12.5px;color:var(--gray);margin-top:2px}.stat.blue{border-left:4px solid var(--blue)}.stat.green{border-left:4px solid var(--green)}.stat.yel{border-left:4px solid var(--yel)}.stat.red{border-left:4px solid var(--red)}
+/* toolbar */.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar .grow{flex:1}
+/* table */table.t{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}table.t th,table.t td{padding:10px 12px;text-align:left;font-size:13px;border-bottom:1px solid var(--line);vertical-align:middle}table.t th{background:#f8fafc;color:var(--gray);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.3px}table.t tr:last-child td{border-bottom:0}table.t tr:hover td{background:#f8fafc}.pill{font-size:11px;padding:3px 8px;border-radius:99px;font-weight:700}.p-on{background:#dcfce7;color:#166534}.p-off{background:#fee2e2;color:#991b1b}.p-pending{background:#fef3c7;color:#92400e}.p-real2{background:#dbeafe;color:#1e40af}.op a{margin-right:8px;color:var(--blue);font-size:12.5px;cursor:pointer}.op a:hover{text-decoration:underline}.op .del{color:#dc2626}
+/* modal */.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}.modal.on{display:flex}.modal .box{background:#fff;border-radius:16px;width:100%;max-width:760px;max-height:90vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.25)}.modal .box.lg{max-width:900px}.modal h3{font-size:18px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}.modal h3 .x{cursor:pointer;color:var(--gray);font-size:22px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:#374151}.imgrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.imgbox{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.imgbox img{max-width:100%;max-height:160px;border-radius:8px;margin-top:6px}.pagi{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--gray);margin-top:14px;justify-content:flex-end}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}nav{width:64px}.menu .grp>div.head span.tx,.sub{display:none}.brand span.tx{display:none}nav .brand{justify-content:center;padding:16px 8px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand"><span class="m">M</span><span class="tx">MGBX</span></div>
+  <div class="menu" id="menu"></div>
+</nav>
+<main>
+  <header><div class="crumb" id="crumb">首页</div><div class="topr"><span>在线 <b id="hOnline">1</b></span><span>会员 <b id="hMem">0</b></span><a class="btn btn-ghost btn-sm" href="/portal" target="_blank">前台</a><a class="btn btn-ghost btn-sm" href="/">站点首页</a></div></header>
+  <div class="content" id="view"></div>
+</main>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+
+<script>
+const $=(s)=>document.querySelector(s);const API='/api';
+function el(h){const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild;}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c({'<':'&lt;','>':'&gt;'}"&"?"&amp;":"","?"&quot;")[c]);}
+function getJSON(p){return fetch(p,{headers:{'Accept':'application/json'}}).then(r=>r.json()).catch(()=>({ok:false}));}
+async function postJSON(p,b,opt={}){return fetch(p,{method:opt.method||'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});}
+
+/* 菜单（严格18项一级栏目） */
+const MENU=[
+ {t:'首页',sub:[{n:'首页概览',k:'home',href:'/admin'}]},
+ {t:'基础设置',sub:[{n:'弹窗信息',href:'#'},{n:'用户通知',href:'#'},{n:'系统公告',href:'#'},{n:'轮播图管理',href:'#'},{n:'滚动通知',href:'#'},{n:'充值通道',href:'#'},{n:'提现通道',href:'#'},{n:'客服管理',k:'cs',href:'/cs'},{n:'帮助中心',href:'#'},{n:'前端布局管理',k:'site',href:'/site-config'}]},
+ {t:'会员管理',sub:[{n:'会员列表',k:'members',href:'/members'},{n:'游客管理',href:'#'},{n:'返佣管理',href:'#'},{n:'高级实名审核',k:'realnameAudit',href:'/realname-audit'}]},
+ {t:'代理管理',sub:[{n:'代理列表',href:'#'}]},{t:'产品管理',sub:[{n:'产品市场',href:'#'},{n:'股票产品',href:'#'},{n:'加密货币',href:'#'},{n:'期货产品',href:'#'},{n:'外汇产品',href:'#'}]},
+ {t:'交易订单管理',sub:[{n:'合约交易',href:'#'},{n:'极速交易',href:'#'},{n:'现货交易',href:'#'}]},{t:'币币交易',sub:[{n:'订单管理',href:'#'},{n:'资产管理',href:'#'}]},
+ {t:'极速交易',sub:[{n:'极速交易配置',href:'#'},{n:'极速交易控制',href:'#'}]},{t:'资金管理',sub:[{n:'充值订单',href:'#'},{n:'提现订单',href:'#'},{n:'流水记录',href:'#'},{n:'资金互转',href:'#'},{n:'上分/下分',href:'#'},{n:'彩金订单',href:'#'}]},
+ {t:'贷款管理',sub:[{n:'贷款产品',href:'#'},{n:'贷款订单',href:'#'},{n:'还款订单',href:'#'}]},{t:'理财产品',href:'#'},{t:'自营币管理',href:'#'},{t:'新股管理',href:'#'},
+ {t:'多语言管理',href:'#'},{t:'风控管理',href:'#'},{t:'报表管理',href:'#'},{t:'系统管理',href:'#'}
+];
+(function drawMenu(){
+  const m=$('#menu');m.innerHTML='';
+  MENU.forEach(g=>{const wrap=el(`<div class="grp"></div>`);let head=`<div class="head"><span class="tx">${esc(g.t)}</span>`;if(g.sub&&g.sub.length){head+=`<span class="arrow">▾</span>`;}head+=`</div>`;wrap.insertAdjacentHTML('beforeend',head);if(g.sub&&g.sub.length){const sub=el(`<div class="sub"></div>`);g.sub.forEach(s=>{sub.insertAdjacentHTML('beforeend',`<a data-k="${esc(s.k||'')}" href="${esc(s.href||'#')}">${esc(s.n)}</a>`);});wrap.appendChild(sub);}m.appendChild(wrap);});
+  m.querySelectorAll('.grp').forEach(g=>{const h=g.querySelector('.head');if(!h)return;h.onclick=()=>{m.querySelectorAll('.grp').forEach(x=>x!==g&&x.classList.remove('open'));g.classList.toggle('open');};});
+  // 默认展开会员管理/基础设置
+  [...m.querySelectorAll('.grp')].filter(g=>['会员管理','基础设置'].includes(g.querySelector('.head .tx')?.textContent)).forEach(g=>g.classList.add('open'));
+  m.querySelectorAll('.sub a[data-k]').forEach(a=>a.onclick=()=>{m.querySelectorAll('.sub a').forEach(x=>x.classList.remove('active'));a.classList.add('active');});
+})();
+
+/* 路由 */
+const PATH=location.pathname.replace(/\/$/,'');
+const ROUTE={home:renderHome,members:renderMembers,realnameAudit:renderRealnameAudit,cs:renderCs,site:renderSiteConfig};
+(async function(){const seg=PATH.split('/').pop();const key=Object.keys(ROUTE).includes(seg)?seg:'home';if(PATH==='/members')return ROUTE.members();if(PATH==='/realname-audit')return ROUTE.realnameAudit();if(PATH==='/cs')return ROUTE.cs();if(PATH==='/site-config')return ROUTE.site();if(PATH==='/admin'||PATH==='')return ROUTE.home();ROUTE.home();})();
+
+/* ============ 首页 ============ */
+async function renderHome(){
+  $('#crumb').textContent='首页';const m=await getJSON(API+'/members');const st=m.ok?m.stats:{total:0,pending:0,approved:0,rejected:0};
+  $('#hMem').textContent=st.total;$('#view').innerHTML=`<h1 class="pt">平台概览</h1><div class="sub">欢迎使用 MGBX 管理后台</div>
+    <div class="stats"><div class="stat blue"><div class="v">${st.total}</div><div class="l">会员人数</div></div><div class="stat yel"><div class="v">${st.pending}</div><div class="l">待审核</div></div><div class="stat green"><div class="v">${st.approved}</div><div class="l">已通过</div></div><div class="stat red"><div class="v">${st.rejected}</div><div class="l">已拒绝</div></div></div>
+    <div class="stats"><div class="stat"><div class="v">3689</div><div class="l">邀请码</div></div><div class="stat"><div class="v">1</div><div class="l">在线人数</div></div><div class="stat"><div class="v">0</div><div class="l">今日提现</div></div><div class="stat"><div class="v">3</div><div class="l">平台总提现订单</div></div></div>
+    <div style="background:#fff;border-radius:14px;padding:20px;border:1px solid var(--line)"><div style="font-weight:800;margin-bottom:8px">快捷入口</div><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="/members">会员列表</a><a class="btn btn-primary" href="/realname-audit">高级实名审核</a><a class="btn btn-primary" href="/cs">客服管理</a><a class="btn btn-primary" href="/site-config">前端布局管理</a></div></div>`;
+}
+
+/* ============ 会员列表（图二） ============ */
+async function renderMembers(){
+  $('#crumb').textContent='会员管理 / 会员列表';const m=await getJSON(API+'/members');const list=m.ok?m.data:[];const st=m.ok?m.stats:{};
+  $('#view').innerHTML=`<h1 class="pt">会员列表</h1><div class="sub">管理注册会员、审核实名与状态控制</div>
+    <div class="stats"><div class="stat blue"><div class="v">${st.total||0}</div><div class="l">会员总数</div></div><div class="stat yel"><div class="v">${st.pending||0}</div><div class="l">待审核</div></div><div class="stat green"><div class="v">${st.approved||0}</div><div class="l">已通过</div></div><div class="stat red"><div class="v">${st.rejected||0}</div><div class="l">已拒绝</div></div></div>
+    <div class="toolbar"><input id="kw" placeholder="搜索用户名/手机/邮箱" style="max-width:240px"><select id="fs" style="max-width:150px"><option value="">全部审核</option><option value="pending">待审核</option><option value="approved">已通过</option><option value="rejected">已拒绝</option></select><select id="fl" style="max-width:160px"><option value="">全部实名</option><option value="realname2">高级实名</option></select><button class="btn btn-primary" id="sch">搜索</button><button class="btn btn-ghost" id="rst">重置</button><span class="grow"></span><span style="font-size:12px;color:#9ca3af">提示：点击"修改"编辑用户信息</span></div>
+    <table class="t"><thead><tr><th>ID</th><th>用户名</th><th>代理线</th><th>余额(USDT)</th><th>状态</th><th>实名</th><th>注册时间</th><th>操作</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="pagi"><span>共 <b id="tot">${list.length}</b> 条</span></div>`;
+  function draw(rows){const tb=$('#tb');tb.innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.username)}</td><td>${esc(r.agent_line)}</td><td>${esc((r.balances&&r.balances.USDT)||0)}</td><td>${r.audit_status==='approved'?'<span class="pill p-on">已通过</span>':r.audit_status==='rejected'?'<span class="pill p-off">已拒绝</span>':'<span class="pill p-pending">待审核</span>'}</td><td>${r.realname_level>=2?'<span class="pill p-real2">高级实名</span>':'<span class="pill">未实名</span>'}</td><td>${esc((r.register_time||'').replace('T',' ').slice(0,16)}</td><td class="op"><a href="/member/${esc(r.id)}">修改</a><a data-audit="${esc(r.id)}">审核</a></td></tr>`).join(''):`<tr><td colspan="8" style="text-align:center;color:#9ca3af;padding:24px">暂无会员数据</td></tr>`;tb.querySelectorAll('a[data-audit]').forEach(a=>a.onclick=e=>{e.preventDefault();auditMember(+a.dataset.audit);});}
+  function reload(){const kw=$('#kw').value.toLowerCase(),fs=$('#fs').value,fl=$('#fl').value;let rows=list.slice();if(kw)rows=rows.filter(r=>(r.username+'').toLowerCase().includes(kw)||(r.phone+'').includes(kw)||(r.email+'').includes(kw));if(fs==='pending')rows=rows.filter(r=>r.audit_status!=='approved');if(fs==='approved')rows=rows.filter(r=>r.audit_status==='approved');if(fs==='rejected')rows=rows.filter(r=>r.audit_status==='rejected');if(fl==='realname2')rows=rows.filter(r=>r.realname_level>=2);draw(rows);$('#tot').textContent=rows.length;}
+  $('#sch').onclick=reload;$('#rst').onclick=()=>{$('#kw').value='';$('#fs').value='';$('#fl').value='';reload();};draw(list);
+}
+async function auditMember(uid){const r=await getJSON(API+'/member/'+uid);if(!r.ok)return alert(r.msg||'会员不存在');const m=r.data;openModal(`<h3>审核会员 <span style="font-size:13px;color:#6b7280">#${esc(m.id)} ${esc(m.username)}</span><span class="x" onclick="closeModal()">×</span></h3><div class="grid2"><div class="field"><label>用户名</label><input value="${esc(m.username)}" disabled></div><div class="field"><label>代理线</label><input value="${esc(m.agent_line)}" disabled></div></div><div class="field"><label>审核备注</label><input id="anote" placeholder="可填写审核意见"></div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn btn-success" id="aok">通过</button><button class="btn btn-danger" id="arej">拒绝</button><button class="btn btn-ghost" onclick="closeModal()">取消</button></div>`,'lg');
+  $('#aok').onclick=async()=>{await postJSON(API+'/member/'+uid+'/audit',{action:'approve',note:$('#anote').value});closeModal();renderMembers();};
+  $('#arej').onclick=async()=>{await postJSON(API+'/member/'+uid+'/audit',{action:'reject',note:$('#anote').value});closeModal();renderMembers();};
+}
+
+/* ============ 高级实名审核（图三） ============ */
+async function renderRealnameAudit(){
+  $('#crumb').textContent='会员管理 / 高级实名审核';const r=await getJSON(API+'/realname');const list=(r.ok?r.data:[]).slice().reverse();
+  $('#view').innerHTML=`<h1 class="pt">高级实名审核</h1><div class="sub">查看会员提交的实名认证信息及证件照片，进行通过/拒绝处理</div>
+    <table class="t"><thead><tr><th>记录ID</th><th>会员</th><th>证件类型</th><th>真实姓名</th><th>证件号</th><th>提交时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="tb"></tbody></table>`;
+  $('#tb').innerHTML=list.length?list.map(rn=>`<tr><td>${esc(rn.id)}</td><td>${esc(rn.member||'')}<br><small style="color:#9ca3af">#${esc(rn.member_id)}</small></td><td>${esc(rn.doc_type)}</td><td>${esc(rn.real_name)}</td><td>${esc(rn.doc_no)}</td><td>${esc((rn.submitted_at||'').replace('T',' ').slice(0,16)}</td><td>${rn.status==='approved'?'<span class="pill p-on">已通过</span>':rn.status==='rejected'?'<span class="pill p-off">已拒绝</span>':'<span class="pill p-pending">待审核</span>'}</td><td class="op"><a data-id="${esc(rn.id)}">审核</a></td></tr>`).join(''):`<tr><td colspan="8" style="text-align:center;color:#9ca3af;padding:24px">暂无实名认证提交</td></tr>`;
+  $('#tb').querySelectorAll('a[data-id]').forEach(a=>a.onclick=()=>openRealname(a.dataset.id));
+}
+async function openRealname(rid){const r=await getJSON(API+'/realname/'+rid);if(!r.ok)return alert(r.msg||'记录不存在');const d=r.data;
+  openModal(`<h3>实名认证审核 <span style="font-size:12px;color:#6b7280">${esc(d.id)}</span><span class="x" onclick="closeModal()">×</span></h3>
+    <div style="display:flex;gap:8px;margin-bottom:12px"><span class="pill ${d.status==='approved'?'p-on':d.status==='rejected'?'p-off':'p-pending'}">${d.status==='approved'?'已通过':d.status==='rejected'?'已拒绝':'待审核'}</span><span style="font-size:12px;color:#6b7280">提交：${esc((d.submitted_at||'').replace('T',' ').slice(0,16))}</span>${d.audited_at?`<span style="font-size:12px;color:#6b7280">审核：${esc(d.audited_at)}</span>`:''}</div>
+    <div class="grid2"><div class="field"><label>会员</label><input value="${esc(d.member||'')} (#${esc(d.member_id)})" disabled></div><div class="field"><label>证件类型</label><input value="${esc(d.doc_type)}" disabled></div><div class="field"><label>真实姓名</label><input value="${esc(d.real_name)}" disabled></div><div class="field"><label>证件号码</label><input value="${esc(d.doc_no)}" disabled></div></div>
+    <div class="imgrow"><div class="imgbox"><div style="font-size:12px;color:#6b7280;font-weight:600">证件正面照</div>${d.front_path?`<img src="${esc(d.front_path)}">`:'<div style="color:#9ca3af;padding:20px">未上传</div>'}</div><div class="imgbox"><div style="font-size:12px;color:#6b7280;font-weight:600">证件背面照</div>${d.back_path?`<img src="${esc(d.back_path)}">`:'<div style="color:#9ca3af;padding:20px">未上传</div>'}</div></div>
+    <div class="field" style="margin-top:12px"><label>审核备注</label><input id="rnnote" value="${esc(d.note||'')}" placeholder="可填写审核意见"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn btn-success" id="rnok">通过</button><button class="btn btn-danger" id="rnrej">拒绝</button><button class="btn btn-ghost" onclick="closeModal()">关闭</button></div>`,'lg');
+  $('#rnok').onclick=async()=>{await postJSON(API+'/realname/'+d.id+'/audit',{action:'approve',note:$('#rnnote').value});closeModal();renderRealnameAudit();};
+  $('#rnrej').onclick=async()=>{await postJSON(API+'/realname/'+d.id+'/audit',{action:'reject',note:$('#rnnote').value});closeModal();renderRealnameAudit();};
+}
+
+/* ============ 客服管理（图二客服页） ============ */
+async function renderCs(){
+  $('#crumb').textContent='基础设置 / 客服管理';const r=await getJSON(API+'/cs');const list=(r.ok?r.data:[]).slice().reverse();
+  $('#view').innerHTML=`<h1 class="pt">客服管理</h1><div class="sub">管理前端"客服联系"页展示的客服渠道（启用/禁用/跳转/复制）</div>
+    <div class="toolbar"><button class="btn btn-primary" id="add">新增</button><span class="grow"></span><span style="font-size:12px;color:#9ca3af">共 <b>${list.length}</b> 条 · 前端仅展示"启用"项</span></div>
+    <table class="t"><thead><tr><th>图标</th><th>客服名称</th><th>客服链接</th><th>状态</th><th>类型</th><th>客服类型</th><th>操作</th></tr></thead><tbody id="tb"></tbody></table>`;
+  function draw(){const tb=$('#tb');tb.innerHTML=list.length?list.map(c=>`<tr><td>${c.cs_type==='LINE'?'📱':c.type==='copy'?'✉️':'💬'}</td><td>${esc(c.name)}</td><td style="max-width:280px;word-break:break-all">${esc(c.link)}</td><td>${c.status==='enabled'?'<span class="pill p-on">启用</span>':'<span class="pill p-off">禁用</span>'}</td><td>${esc(c.type==='jump'?'跳转':'复制')}</td><td>${esc(c.cs_type||'')}</td><td class="op"><a data-edit="${c.id}">修改</a><a data-del="${c.id}" class="del">删除</a></td></tr>`).join(''):`<tr><td colspan="7" style="text-align:center;color:#9ca3af;padding:24px">暂无客服渠道</td></tr>`;
+    tb.querySelectorAll('a[data-edit]').forEach(a=>a.onclick=()=>editCs(+a.dataset.edit));tb.querySelectorAll('a[data-del]').forEach(a=>a.onclick=async()=>{if(!confirm('确认删除该客服渠道？'))return;await postJSON(API+'/cs/'+a.dataset.del,{},{method:'DELETE'});renderCs();});}
+  function openForm(c){c=c||{name:'',link:'',status:'enabled',type:'jump',cs_type:'自定义网页客服'};openModal(`<h3>${c.id?'修改客服渠道':'新增客服渠道'}<span class="x" onclick="closeModal()">×</span></h3><div class="grid2"><div class="field"><label>客服名称</label><input id="fname" value="${esc(c.name)}"></div><div class="field"><label>客服类型</label><select id="fcs"><option ${c.cs_type==='LINE'?'selected':''}>LINE</option><option ${c.cs_type==='自定义网页客服'?'selected':''}>自定义网页客服</option><option ${c.cs_type==='邮箱'?'selected':''}>邮箱</option></select></div><div class="field" style="grid-column:1/-1"><label>链接地址</label><input id="flink" value="${esc(c.link)}" placeholder="https://... 或 邮箱地址"></div><div class="field"><label>类型</label><select id="ftype"><option value="jump" ${c.type==='jump'?'selected':''}>跳转</option><option value="copy" ${c.type==='copy'?'selected':''}>复制</option></select></div><div class="field"><label>状态</label><select id="fstatus"><option value="enabled" ${c.status==='enabled'?'selected':''}>启用</option><option value="disabled" ${c.status==='disabled'?'selected':''}>禁用</option></select></div></div><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn btn-primary" id="fsave">确定</button><button class="btn btn-ghost" onclick="closeModal()">取消</button></div>`,'lg');
+    $('#fsave').onclick=async()=>{const body={name:$('#fname').value,link:$('#flink').value,status:$('#fstatus').value,type:$('#ftype').value,cs_type:$('#fcs').value};if(c.id){await postJSON(API+'/cs/'+c.id,body,{method:'PUT'});}else{await postJSON(API+'/cs',body);}closeModal();renderCs();};}
+  function editCs(id){const c=list.find(x=>x.id===id);openForm(c);}$('#add').onclick=()=>openForm(null);draw();
+}
+
+/* ============ 前端布局管理 ============ */
+async function renderSiteConfig(){
+  $('#crumb').textContent='基础设置 / 前端布局管理';const r=await getJSON(API+'/site-config');const c=r.ok?r.data:{};
+  $('#view').innerHTML=`<h1 class="pt">前端布局管理</h1><div class="sub">控制前端首页/客服页的展示内容与站点信息，保存后前端实时生效</div>
+    <div class="toolbar"><span style="font-size:13px;font-weight:700">站点信息 / 首页配置 / 客服页配置</span><span class="grow"></span><button class="btn btn-primary" id="save">保存配置</button></div>
+    <div class="grid2"><div class="field"><label>站点名称</label><input id="sname" value="${esc(c.site_name||'MGBX')}"></div><div class="field"><label>Logo 文字</label><input id="slogo" value="${esc(c.logo_text||'M')}"></div><div class="field" style="grid-column:1/-1"><label>页脚版权</label><input id="sfoot" value="${esc(c.footer||'')}"></div><div class="field" style="grid-column:1/-1"><label>首页主标题（HERO）</label><input id="ht" value="${esc(c.hero_title||'')}"></div><div class="field" style="grid-column:1/-1"><label>首页副标题</label><input id="hs" value="${esc(c.hero_sub||'')}"></div><div class="field" style="grid-column:1/-1"><label>通知栏文字</label><input id="hn" value="${esc(c.hero_notice||'')}"></div><div class="field"><label>客服页主标题</label><input id="ct" value="${esc(c.cs_banner_title||'')}"></div><div class="field"><label>客服页副标题</label><input id="cs" value="${esc(c.cs_banner_sub||'')}"></div></div>
+    <div style="background:#fff;border-radius:14px;padding:18px;border:1px solid var(--line);margin-top:14px"><div style="font-weight:800;margin-bottom:8px">交易对（首页展示，每行一个 JSON）</div><textarea id="pairs" rows="5" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:monospace">${esc(JSON.stringify(c.pairs||[],null,1))}</textarea></div>`;
+  $('#save').onclick=async()=>{const body={site_name:$('#sname').value,logo_text:$('#slogo').value,footer:$('#sfoot').value,hero_title:$('#ht').value,hero_sub:$('#hs').value,hero_notice:$('#hn').value,cs_banner_title:$('#ct').value,cs_banner_sub:$('#cs').value,site_name:$('#sname').value};try{body.pairs=JSON.parse($('#pairs').value);}catch(e){return alert('交易对 JSON 格式错误');}const res=await postJSON(API+'/site-config',body);const j=await res.json();if(j.ok)alert('已保存，前端实时生效');else alert(j.msg||'保存失败');};
+}
+
+/* modal helpers */
+function openModal(html,cls){const md=$('#modal');md.classList.add('on');$('#mbox').className='box '+(cls||'');$('#mbox').innerHTML=html;}
+function closeModal(){$('#modal').classList.remove('on');}
+</script>
+</body>
+</html>

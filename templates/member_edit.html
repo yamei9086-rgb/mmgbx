@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>修改用户信息 · MGBX</title>
+<style>
+:root{--nav:#0f172a;--blue:#1677ff;--line:#e5e7eb;--ink:#1f2937;--gray:#6b7280}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f2f5f9;color:var(--ink)}
+nav{width:232px;background:var(--nav);color:#cbd5e1;height:100vh;position:fixed;top:0;left:0;overflow-y:auto}.brand{display:flex;align-items:center;gap:9px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:17px}.brand .m{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#cddc39,#7cb342);color:#0b1224;display:grid;place-items:center;font-weight:900}
+main{margin-left:232px;padding:24px}header{background:#fff;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;margin:-24px -24px 20px}.crumb{font-size:14px;color:var(--gray)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:640px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+h3{font-size:18px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between}.x{cursor:pointer;color:var(--gray);font-size:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:#374151}
+input,select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:9px;border:0;font-size:14px;font-weight:600;cursor:pointer}.btn-primary{background:var(--blue);color:#fff}.btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+</style></head>
+<body>
+<nav><div class="brand"><span class="m">M</span> MGBX</div></nav>
+<main><header><div class="crumb">会员管理 / 会员列表 / 修改用户信息</div><a class="btn btn-ghost btn-sm" href="/members">返回列表</a></header>
+<div id="app" style="display:flex;align-items:center;justify-content:center;min-height:60vh;color:#9ca3af">加载中…</div></main>
+<script>
+const uid=location.pathname.split('/').pop();const API='/api';
+function esc(s){return String(s??'').replace(/[&<>"]/g,c({'<':'&lt;','>':'&gt;'"&"?"&amp;":"","?"&quot;")[c]);}
+fetch(API+'/member/'+uid,{headers:{'Accept':'application/json'}}).then(r=>r.json()).then(j=>{
+  if(!j.ok)return document.getElementById('app').innerHTML='<div style="color:#dc2626">'+esc(j.msg||'会员不存在')+'</div>';
+  const m=j.data;const app=document.getElementById('app');app.innerHTML='';
+  const wrap=document.createElement('div');wrap.style.cssText='width:100%;max-width:680px';
+  wrap.innerHTML=`<div class="modal-bg" style="position:static;background:transparent;padding:0"><div class="modal">
+    <h3>修改用户信息 <span style="font-size:12px;color:#6b7280;font-weight:400">#${esc(m.id)} ${esc(m.username)}</span> <span class="x" onclick="location='/members'">×</span></h3>
+    <div class="grid2"><div class="field"><label>所属代理</label><input id="agent" value="${esc(m.agent_line||'曹操')}"></div><div class="field"><label>用户账号</label><input id="acc" value="${esc(m.username)}" disabled></div><div class="field"><label>用户昵称</label><input id="nick" value="${esc(m.nickname||'')}"></div><div class="field"><label>手机号</label><div style="display:flex;gap:8px"><select id="cc" style="width:90px"><option>+86</option><option>+81</option><option>+82</option><option>+1</option><option>+852</option></select><input id="phone" value="${esc(m.phone||'')}"></div></div><div class="field" style="grid-column:1/-1"><label>用户邮箱</label><input id="email" value="${esc(m.email||'')}" placeholder="请输入用户邮箱"></div><div class="field"><label>登陆密码（留空则不修改）</label><input id="pw" type="password" placeholder="请输入登陆密码"></div><div class="field"><label>提现密码（留空则不修改）</label><input id="wpw" type="password" placeholder="请输入提现密码"></div><div class="field"><label>打码量</label><input id="dama" type="number" value="${esc(m.dama||0)}"></div><div class="field" style="grid-column:1/-1"><label>备注</label><input id="remark" value="${esc(m.remark||'')}" placeholder="请输入备注"></div><div class="field"><label>登陆状态</label><select id="ls"><option ${m.login_status==='可登陆'?'selected':''}>可登陆</option><option ${m.login_status==='不可登陆'?'selected':''}>不可登陆</option></select></div><div class="field"><label>交易状态</label><select id="ts"><option ${m.trade_status==='可交易'?'selected':''}>可交易</option><option ${m.trade_status==='不可交易'?'selected':''}>不可交易</option></select></div></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px"><button class="btn btn-primary" id="save">确定</button><button class="btn btn-ghost" onclick="location='/members'">取消</button></div></div></div>`;
+  app.appendChild(wrap);
+  document.getElementById('save').onclick=async()=>{const body={agent_line:document.getElementById('agent').value,nickname:document.getElementById('nick').value,phone:document.getElementById('phone').value,email:document.getElementById('email').value,dama:document.getElementById('dama').value,remark:document.getElementById('remark').value,login_status:document.getElementById('ls').value,trade_status:document.getElementById('ts').value};const pw=document.getElementById('pw').value;if(pw)body.password=pw;const r=await fetch(API+'/member/'+uid,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j2=await r.json();if(j2.ok){alert('保存成功');location='/members';}else alert(j2.msg||'保存失败');};
+});
+</script></body></html>

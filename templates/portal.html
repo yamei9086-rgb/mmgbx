@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MGBX · 会员门户</title>
+<style>
+:root{--blue:#1677ff;--blue-dk:#0958d9;--ink:#1f2937;--gray:#6b7280;--line:#e5e7eb;--bg:#f2f5f9;--green:#16a34a;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:10px;border:0;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-dk)}.btn-ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}.btn-block{width:100%}.btn:disabled{opacity:.6;cursor:not-allowed}
+input,select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;outline:none;transition:.15s;background:#fff}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+/* topbar */.topbar{background:#0b1224;color:#fff;position:sticky;top:0;z-index:50}.topbar-in{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto;padding:12px 20px}.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}.logo .m{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#cddc39,#7cb342);color:#0b1224;display:grid;place-items:center;font-weight:900}.topnav{display:flex;gap:20px;font-size:14px}.topnav a{color:#cbd5e1}.topnav a:hover{color:#fff;text-decoration:none}.topact{display:flex;gap:10px;align-items:center}
+/* card */.card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(15,23,42,.06);padding:30px}.card-lg{max-width:460px;margin:40px auto}.card-xl{max-width:640px;margin:40px auto}
+/* form */.form-title{font-size:22px;font-weight:800;margin-bottom:4px}.form-sub{color:var(--gray);font-size:13px;margin-bottom:22px}.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#374151}.tabs{display:flex;gap:6px;background:#eef2f7;border-radius:10px;padding:4px;margin-bottom:18px}.tabs button{flex:1;padding:8px;border:0;background:transparent;border-radius:8px;font-size:14px;font-weight:600;color:var(--gray);cursor:pointer}.tabs button.on{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.06)}.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray)}.check input{width:auto}.extras{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:6px 0 18px}.foot{text-align:center;font-size:13px;color:var(--gray);margin-top:16px}
+.eye{position:relative}.eye input{padding-right:42px}.eye .tg{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--gray);user-select:none}
+/* hero */.hero{background:linear-gradient(135deg,#0b1224 0%,#111a35 60%,#16325c 100%);color:#fff;padding:46px 20px 38px;text-align:center}.hero h1{font-size:42px;font-weight:900;letter-spacing:.5px}.hero h1 b{color:#facc15}.hero p{color:#cbd5e1;margin-top:10px}.notice{margin-top:16px;display:inline-block;background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.35);padding:6px 14px;border-radius:99px;font-size:13px}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1100px;margin:28px auto;padding:0 20px}.pair{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--line)}.pair .n{font-weight:800}.pair .p{font-size:18px;font-weight:800;margin-top:4px}.chg{font-size:13px;font-weight:700}.up{color:var(--green)}.down{color:var(--red)}
+.lead{max-width:1100px;margin:0 auto;padding:8px 20px 40px}.lead h2{font-size:20px;font-weight:800;margin-bottom:14px}.leadtbl{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,.05)}.leadtbl th,.leadtbl td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}.leadtbl th{background:#f8fafc;color:var(--gray);font-weight:600}.leadtbl tr:last-child td{border-bottom:0}
+/* cs */.cshero{background:linear-gradient(135deg,#1677ff,#0b5cdb);color:#fff;padding:34px 20px;border-radius:18px;max-width:1100px;margin:28px auto 20px;display:flex;align-items:center;gap:22px}.cshero .big{font-size:34px;font-weight:900;color:#fde047;line-height:1}.cshero .en{font-size:13px;opacity:.9;margin-top:6px}.cslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;max-width:1100px;margin:0 auto 40px;padding:0 20px}.cscard{background:#fff;border-radius:14px;padding:18px;border:1px solid var(--line)}.cscard .nm{font-weight:800;font-size:16px}.cscard .lk{color:var(--gray);font-size:12px;word-break:break-all;margin:6px 0 12px}.badge{font-size:11px;padding:3px 8px;border-radius:99px;font-weight:700}.b-on{background:#dcfce7;color:#166534}.b-off{background:#fee2e2;color:#991b1b}.b-cp{background:#eef2ff;color:#3730a3}
+/* realname */.rn-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.upbox{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:.15s;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gray)}.upbox:hover{border-color:var(--blue);color:var(--blue)}.upbox img{max-width:100%;max-height:110px;border-radius:8px;margin-top:6px}.rules{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:13px;color:#374151;margin-top:18px;line-height:1.7}
+/* dashboard */.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1100px;margin:24px auto;padding:0 20px}.stat{background:#fff;border-radius:14px;padding:16px;border:1px solid var(--line)}.stat .v{font-size:24px;font-weight:900}.stat .l{font-size:13px;color:var(--gray)}.me{max-width:760px;margin:0 auto 40px;padding:0 20px}.me .card{margin-bottom:16px}.status-pill{font-size:12px;padding:4px 10px;border-radius:99px;font-weight:700}.s-pending{background:#fef3c7;color:#92400e}.s-approved{background:#dcfce7;color:#166534}.s-rejected{background:#fee2e2;color:#991b1b}
+@media(max-width:760px){.pairs,.statrow{grid-template-columns:repeat(2,1fr)}.rn-grid{grid-template-columns:1fr}.topnav{display:none}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <div class="logo"><span class="m">M</span> MGBX</div>
+  <nav class="topnav"><a href="/">首页</a><a href="/portal/contact">客服</a><a href="/portal/dashboard">会员中心</a></nav>
+  <div class="topact" id="topact"></div>
+</div>
+<div id="app"></div>
+<footer style="background:#0b1224;color:#94a3b8;text-align:center;padding:22px;font-size:13px;margin-top:30px">© MGBX. All rights reserved.</footer>
+
+<script>
+const PAGE = "{{ page }}";
+const $ = (s)=>document.querySelector(s);
+const API = "/api";
+function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild;}
+function getJSON(p){return fetch(p,{headers:{'Accept':'application/json'}}).then(r=>r.json()).catch(()=>({ok:false}));}
+async function postJSON(p,body){return fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})});}
+function curUser(){try{return JSON.parse(sessionStorage.getItem('mgbx_user')||'null');}catch(e){return null;}}
+function setUser(u){if(u)sessionStorage.setItem('mgbx_user',JSON.stringify(u));else sessionStorage.removeItem('mgbx_user');}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c({'"':'&quot;','<':'&lt;','>':'&gt;','&':'&amp;'}[c]));}
+
+function renderTop(){
+  const u=curUser();$('#topact').innerHTML=u
+    ? `<span style="color:#cbd5e1;font-size:13px">${esc(u.username)}</span><a class="btn btn-ghost" href="/portal/dashboard">会员中心</a><button class="btn btn-ghost" onclick="setUser(null);location='/portal/login'">退出</button>`
+    : `<a class="btn btn-ghost" href="/portal/login">登录</a><a class="btn btn-primary" href="/portal/register">注册</a>`;
+}
+
+(async function main(){
+  renderTop();
+  if(PAGE==='login') return renderLogin();
+  if(PAGE==='register') return renderRegister();
+  if(PAGE==='realname') return renderRealname();
+  if(PAGE==='contact') return renderContact();
+  if(PAGE==='dashboard') return renderDashboard();
+  return renderHome(); // 默认首页(行情)
+})();
+
+/* ============ 首页 行情 ============ */
+async function renderHome(){
+  const cfgResp=await getJSON(API+'/site-config');const cfg=cfgResp.ok?cfgResp.data:null;
+  const hero=cfg||{};
+  const app=$('#app');app.innerHTML='';
+  const heroEl=el(`<section class="hero"><h1>THE FREEST <b>${esc(hero.hero_title||'ASSET')}</b></h1><p>${esc(hero.hero_sub||'自由交易 全球资产')}</p>${hero.show_notice?`<div class="notice">${esc(hero.hero_notice||'系统升级完成')}</div>`:''}</section>`);app.appendChild(heroEl);
+  const pairs=el(`<section class="pairs" id="pairs"></section>`);app.appendChild(pairs);
+  (hero.pairs||[{code:'BTC/USDT',name:'Bitcoin',price:67432.18,chg:2.34},{code:'ETH/USDT',name:'Ethereum',price:3521.07,chg:-1.12},{code:'Gold',name:'Gold',price:2367.40,chg:.87},{code:'Silver',name:'Silver',price:28.63,chg:-.45}]).filter(p=>p.enabled!==false).forEach(p=>{
+    const up=p.chg>=0;pairs.insertAdjacentHTML('beforeend',`<div class="pair"><div class="n">${esc(p.name)} <small style="color:#9ca3af">${esc(p.code)}</small></div><div class="p">${esc(p.price)}</div><div class="chg ${up?'up':'down'}">${up?'▲':'▼'} ${esc(Math.abs(p.chg))}%</div></div>`);
+  });
+  const lead=el(`<section class="lead"><h2>獲得者リスト · 涨幅榜</h2><table class="leadtbl"><thead><tr><th>品种</th><th>最新价</th><th>24H涨跌</th></tr></thead><tbody id="ltb"></tbody></table></section>`);app.appendChild(lead);
+  [['DASH/USDT','42.18',2.56],['Gold','2367.40',0.87],['Silver','28.63',-0.45],['BTC/USDT','67432.18',2.34]].forEach(r=>{const up=+r[2]>=0;$('#ltb').insertAdjacentHTML('beforeend',`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="chg ${up?'up':'down'}">${up?'▲':'▼'} ${esc(Math.abs(r[2]))}%</td></tr>`);});
+}
+
+/* ============ 登录 ============ */
+function renderLogin(){
+  const app=$('#app');app.innerHTML='';
+  const card=el(`<div class="card card-lg"><div class="logo" style="justify-content:center;margin-bottom:6px"><span class="m">M</span> MGBX</div><div class="form-title" style="text-align:center">欢迎回来</div><div class="form-sub" style="text-align:center">ログイン · Sign in to your account</div>
+    <div class="field"><label>用户名 / 手机号</label><input id="u" placeholder="请输入用户名或手机号" autocomplete="username"></div>
+    <div class="field"><label>密码</label><div class="eye"><input id="p" type="password" placeholder="请输入密码" autocomplete="current-password"><span class="tg" onclick="tg(this,'p')">👁️</span></div></div>
+    <div class="extras"><label class="check"><input type="checkbox" id="rm"> 记住密码</label><a href="#">忘记密码？</a></div>
+    <button class="btn btn-primary btn-block" id="btn">登录</button>
+    <div class="foot">还没有账号？<a href="/portal/register">去注册</a></div></div>`);app.appendChild(card);
+  // 自动填充记住的密码
+  try{const r=JSON.parse(localStorage.getItem('mgbx_rm')||'null');if(r){$('#u').value=r.username;$('#p').value=r.password;}}catch(e){}
+  $('#btn').onclick=async()=>{const username=$('#u').value.trim(),password=$('#p').value;if(!username||!password)return alert('请输入账号和密码');const r=await postJSON(API+'/login',{username,password});const j=await r.json();if(!j.ok)return alert(j.msg||'登录失败');setUser({username,role:j.role,member_id:j.member_id});if($('#rm').checked)localStorage.setItem('mgbx_rm',JSON.stringify({username,password}));else localStorage.removeItem('mgbx_rm');location='/portal/dashboard';};
+}
+function tg(span,id){const i=$('#'+id);i.type=i.type==='password'?'text':'password';span.textContent=i.type==='text'?'🙈':'👁️';}
+
+/* ============ 注册 ============ */
+function renderRegister(){
+  const app=$('#app');app.innerHTML='';
+  const wrap=el(`<div class="card card-lg"><div class="logo" style="justify-content:center;margin-bottom:6px"><span class="m">M</span> MGBX</div><div class="form-title" style="text-align:center">Create your account</div><div class="form-sub" style="text-align:center">创建账号</div>
+    <div class="tabs"><button data-tab="phone" class="on">电话注册</button><button data-tab="email">邮件注册</button></div>
+    <div id="tabbody"></div>
+    <div class="foot">已有账号？<a href="/portal/login">去登录</a></div></div>`);app.appendChild(wrap);
+  const body=$('#tabbody');function draw(tab){body.innerHTML=tab==='phone'
+    ? `<div class="field"><label>手机号</label><div style="display:flex;gap:8px"><select id="cc" style="width:110px"><option>+86</option><option>+81</option><option>+82</option><option>+1</option><option>+852</option></select><input id="phone" placeholder="请输入手机号"></div></div>`
+    : `<div class="field"><label>邮箱地址</label><input id="email" placeholder="name@example.com"></div>`;
+    body.insertAdjacentHTML('beforeend',`<div class="field"><label>密码（6-12位字符或符号）</label><div class="eye"><input id="pw" type="password" placeholder="请输入密码"><span class="tg" onclick="tg(this,'pw')">👁️</span></div></div>
+    <div class="field"><label>确认密码</label><input id="pw2" type="password" placeholder="再次输入密码"></div>
+    <div class="field"><label>邀请码（可选）</label><input id="inv" placeholder="请输入邀请码"></div>
+    <button class="btn btn-primary btn-block" id="regbtn">注册</button>`);
+    $('#regbtn').onclick=()=>doRegister(tab);};
+  draw('phone');wrap.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{wrap.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.tab);});
+}
+async function doRegister(tab){
+  const pw=$('#pw').value,pw2=$('#pw2').value;if(pw.length<6||pw.length>12)return alert('密码需 6-12 位字符或符号');if(pw!==pw2)return alert('两次密码不一致');
+  const body=tab==='phone'?{phone:($('#cc').value+$('#phone').value),password:pw,invite_code:$('#inv').value}:{email:$('#email').value,password:pw,invite_code:$('#inv').value};
+  const r=await postJSON(API+'/register',body);const j=await r.json();if(!j.ok)return alert(j.msg||'注册失败');
+  setUser({username:j.username,member_id:j.member_id,role:'member'});localStorage.setItem('mgbx_rm',JSON.stringify({username:j.username,password:pw}));
+  alert('注册成功，已自动登录，等待后台审核');location='/portal/dashboard';
+}
+
+/* ============ 实名认证 ============ */
+function renderRealname(){
+  const u=curUser();if(!u)return location='/portal/login';
+  const app=$('#app');app.innerHTML='';
+  const card=el(`<div class="card card-xl"><div class="form-title">実名認証 · 实名认证</div><div class="form-sub">填写身份信息并上传证件照片，提交后由后台审核</div>
+    <div class="field"><label>证件类型</label><select id="dt"><option>身份证</option><option>护照</option><option>驾驶证</option></select></div>
+    <div class="field"><label>真实姓名</label><input id="rn" placeholder="请输入真实姓名"></div>
+    <div class="field"><label>证件号码</label><input id="rno" placeholder="请输入证件号码"></div>
+    <div class="rn-grid">
+      <div><div class="field"><label>证件正面照</label></div><div class="upbox" data-side="front">📷<div>点击上传证件正面照</div><input type="file" accept="image/*" hidden></div></div>
+      <div><div class="field"><label>证件背面照</div></div><div class="upbox" data-side="back">📷<div>点击上传证件背面照</div><input type="file" accept="image/*" hidden></div></div>
+    </div>
+    <div class="rules"><b>认证规则：</b>① 照片需清晰完整无遮挡；② 姓名与证件号码须一致；③ 审核通常 1-2 个工作日完成。</div>
+    <button class="btn btn-primary btn-block" id="sub" style="margin-top:18px">确定 · 提交认证</button></div>`);app.appendChild(card);
+  const data={front:null,back:null};
+  card.querySelectorAll('.upbox').forEach(box=>{box.onclick=()=>box.querySelector('input').click();box.querySelector('input').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{data[box.dataset.side]=ev.target.result;box.innerHTML=`<img src="${ev.target.result}"><div style="font-size:12px">${esc(f.name)}</div>`;};r.readAsDataURL(f);};});
+  $('#sub').onclick=async()=>{const rn=$('#rn').value.trim(),rno=$('#rno').value.trim();if(!rn||!rno)return alert('请输入真实姓名和证件号码');if(!data.front&&!data.back)return alert('请至少上传一张证件照片');const btn=$('#sub');btn.disabled=true;btn.textContent='提交中…';const r=await postJSON(API+'/realname/submit',{member_id:u.member_id,doc_type:$('#dt').value,real_name:rn,doc_no:rno,front_data:data.front,back_data:data.back});const j=await r.json();btn.disabled=false;btn.textContent='确定 · 提交认证';if(!j.ok)return alert(j.msg||'提交失败');alert('认证信息已提交，正在等待后台审核');location='/portal/dashboard';};
+}
+
+/* ============ 客服 ============ */
+async function renderContact(){
+  const app=$('#app');app.innerHTML='';
+  const cfgResp=await getJSON(API+'/site-config');const cfg=cfgResp.ok?cfgResp.data:{};
+  const csResp=await getJSON(API+'/cs');const channels=(csResp.ok?csResp.data:[]).filter(c=>c.status==='enabled');
+  app.insertAdjacentHTML('beforeend',`<section class="cshero"><div><div class="big">online service</div><div class="en">${esc(cfg.cs_banner_sub||'Respond enthusiastically anytime, anywhere')}</div></div><div style="margin-left:auto;text-align:right"><div style="font-size:13px;opacity:.9">7×24 在线客服 · 随时为您服务</div></div></section>`);
+  const list=el(`<section class="cslist"></section>`);app.appendChild(list);
+  if(!channels.length)list.innerHTML='<div class="cscard" style="grid-column:1/-1;text-align:center;color:#9ca3af">暂无可用的客服渠道，请联系管理员在后台「基础设置→客服管理」启用。</div>';
+  channels.forEach(c=>{list.insertAdjacentHTML('beforeend',`<div class="cscard"><div class="nm">${esc(c.name)}</div><div class="lk">${esc(c.link)}</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="badge ${c.status==='enabled'?'b-on':'b-off'}">${c.status==='enabled'?'启用':'禁用'}</span><span class="badge b-cp">${esc(c.type==='jump'?'跳转':'复制')}</span>${c.type==='jump'?`<a class="btn btn-primary" style="padding:6px 12px;font-size:13px" target="_blank" href="${esc(c.link)}">联系</a>`:`<button class="btn btn-primary" style="padding:6px 12px;font-size:13px" onclick="navigator.clipboard.writeText('${esc(c.link)}');alert('已复制')">复制</button>`}</div></div>`);});
+  const tk=el(`<section class="card card-xl" style="margin-top:20px"><div class="form-title">提交客服工单</div><div class="form-sub">填写后由管理员在后台处理并回复</div>
+    <div class="field"><label>姓名</label><input id="tname"></div><div class="field"><label>联系方式</label><input id="tcontact" placeholder="手机号或邮箱"></div>
+    <div class="field"><label>咨询类型</label><select id="ttype"><option value="general">综合咨询</option><option value="realname">实名认证</option><option value="deposit">充值提现</option><option value="account">账号问题</option></select></div>
+    <div class="field"><label>详细描述</label><textarea id="tdetail" rows="4" style="width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;outline:none" placeholder="请详细描述您的问题"></textarea></div>
+    <button class="btn btn-primary" id="tbtn">提交工单</button></section>`);app.appendChild(tk);
+  $('#tbtn').onclick=async()=>{const name=$('#tname').value.trim(),contact=$('#tcontact').value.trim(),detail=$('#tdetail').value.trim();if(!name||!contact||!detail)return alert('请填写完整信息');const r=await postJSON(API+'/tickets',{name,contact,type:$('#ttype').value,detail});const j=await r.json();if(!j.ok)return alert('提交失败');alert('工单已提交，管理员会尽快处理');tk.reset?.()||(tk.querySelectorAll('input,textarea').forEach(i=>i.value=''));};
+}
+
+/* ============ 会员中心 ============ */
+async function renderDashboard(){
+  const u=curUser();if(!u)return location='/portal/login';
+  const app=$('#app');app.innerHTML='';
+  const mresp=await getJSON(API+'/member/'+(u.member_id||''));const m=mresp.ok?mresp.data:null;
+  const st=m?m.audit_status||'pending':'pending';const cls=st==='approved'?'s-approved':st==='rejected'?'s-rejected':'s-pending';const stxt=st==='approved'?'已通过':st==='rejected'?'已拒绝':'待审核';
+  app.insertAdjacentHTML('beforeend',`<section class="statrow"><div class="stat"><div class="v">${esc(u.username)}</div><div class="l">会员账号</div></div><div class="stat"><div class="v">${m?'Lv.'+Math.max(1,m.realname_level||0):'-'}</div><div class="l">会员等级</div></div><div class="stat"><div class="v">${m?m.realname_level>=2?'高级实名':'未实名':'未实名'}</div><div class="l">实名状态</div></div><div class="stat"><div class="v"><span class="status-pill ${cls}">${stxt}</span></div><div class="l">审核状态</div></div></section>`);
+  const card=el(`<section class="me"><div class="card"><div class="form-title">个人资料</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px;color:#374151;margin-top:12px">
+    <div><b>用户名：</b>${esc(u.username)}</div><div><b>会员ID：</b>${esc(m?id:'-')}</div><div><b>手机：</b>${esc(m?m.phone:'-')}</div><div><b>邮箱：</b>${esc(m?m.email:'-')}</div><div><b>代理线：</b>${esc(m?m.agent_line:'-')}</div><div><b>邀请码：</b>${esc(m?m.invite_code:'-')}</div></div></div>
+    <div class="card"><div class="form-title">实名认证</div><div class="form-sub">提交身份信息及证件照片，由后台审核</div><a class="btn btn-primary" href="/portal/realname">去实名认证</a>${m&&m.realname_records&&m.realname_records.length?`<div style="margin-top:12px;font-size:13px;color:#374151"><b>最近提交：</b>${esc(m.realname_records[0].status==='approved'?'已通过':m.realname_records[0].status==='rejected'?'已拒绝':'审核中')}${esc(m.realname_records[0].note?' · 备注：'+m.realname_records[0].note:'')}</div>`:''}</div></section>`);app.appendChild(card);
+}
+</script>
+</body>
+</html>

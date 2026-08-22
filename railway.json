@@ -1,0 +1,13 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": { "builder": "NIXPACKS", "buildCommand": "pip install -r requirements.txt" },
+  "deploy": {
+    "startCommand": "gunicorn -b 0.0.0.0:$PORT --threads 4 app:app",
+    "restartPolicyType": "ON_FAILURE",
+    "healthcheckPath": "/health",
+    "healthcheckTimeout": 30,
+    "port": 5000,
+    "variables": { "PORT": "5000", "FLASK_SECRET": "change-me-in-railway-dashboard" }
+  },
+  "volumes": [{ "mountPath": "/data", "name": "mgbx-data" }]
+}
